@@ -521,6 +521,17 @@ footer { background: var(--bg-soft); border-top: 1px solid var(--border2); paddi
   .comp-card .comp-side { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 22px; }
 }
 
+/* ---------- TKA HACKS CARD (info left, 2 stacked photos right) ---------- */
+.tka-hacks-card { grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.tka-hacks-card .comp-side { border-left: none; padding-left: 0; margin-top: 20px; }
+.tka-hacks-card .hacks-photos { display: flex; flex-direction: column; gap: 16px; }
+.tka-hacks-card .hacks-photos .photo { min-height: 0; border-radius: var(--r-md); border: 1px solid var(--border2); }
+.tka-hacks-card .hacks-photos .photo:has(img.missing) { border-style: dashed; border-color: rgba(79,115,87,0.45); }
+@media (max-width: 760px) {
+  .tka-hacks-card { grid-template-columns: 1fr; }
+  .tka-hacks-card .comp-side { border-top: none; padding-top: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fi { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
